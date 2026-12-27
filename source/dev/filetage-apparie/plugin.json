@@ -1,0 +1,482 @@
+{
+  "id": "filetage-apparie",
+  "name": "Filetage & couvercle",
+  "version": "0.5.0",
+  "description": "Fileter : un filet FDM sur une face ronde, avec la cloison derrière sur une pièce creuse. Pot fileté : un tube creux reçoit un col fileté en retrait. Couvercle : le couvercle à fleur, vissé sur le col.",
+  "capabilities": [
+    "commands@0.1",
+    "dialog@0.1"
+  ],
+  "runtime": {
+    "module": "filetage-apparie.wasm",
+    "commands": [
+      "document.inspect",
+      "document.metadata",
+      "document.metadata.set",
+      "timeline.inspect",
+      "timeline.edit",
+      "timeline.group",
+      "inspect.measure",
+      "inspect.interference",
+      "model.faces",
+      "solid.cylinder",
+      "solid.cone",
+      "solid.move",
+      "solid.extrude",
+      "sketch.create",
+      "sketch.circle.center",
+      "sketch.line",
+      "solid.revolve",
+      "sketch.dimension",
+      "sketch.finish",
+      "plugin.grants",
+      "plugin.run"
+    ],
+    "permissions": {
+      "command_groups": [
+        "plugin"
+      ],
+      "files": []
+    },
+    "entries": [
+      {
+        "name": "fileter",
+        "effect": "edit",
+        "slots": [
+          {
+            "kind": "ribbon",
+            "name": "Model",
+            "label": "Fileter"
+          }
+        ],
+        "input_schema": {
+          "type": "object",
+          "title": "Fileter",
+          "description": "Taille un filet FDM dans la face ronde choisie : mâle sur l'extérieur d'un tube ou d'un arbre, femelle dans un trou. Sur une pièce creuse, la cloison ajoute de la matière derrière le filet pour qu'il reste l'épaisseur voulue au fond du filet, avec des bouts à 45° qui s'impriment sans support.",
+          "properties": {
+            "face": {
+              "type": "array",
+              "title": "Face à fileter",
+              "description": "L'extérieur d'un tube ou d'un arbre, ou l'intérieur d'un trou. Tout son long est fileté.",
+              "maxItems": 1,
+              "x-solidcraft-selection": {
+                "version": 1,
+                "accept": [
+                  "face"
+                ]
+              }
+            },
+            "type": {
+              "type": "string",
+              "title": "Type de filet",
+              "default": "auto",
+              "oneOf": [
+                {
+                  "const": "auto",
+                  "title": "automatique (mâle dehors, femelle dans un trou)"
+                },
+                {
+                  "const": "external",
+                  "title": "mâle"
+                },
+                {
+                  "const": "internal",
+                  "title": "femelle"
+                }
+              ]
+            },
+            "pas": {
+              "type": "string",
+              "title": "Pas (mm)",
+              "description": "Automatique : le plus fin de la table FDM pour ce diamètre.",
+              "default": "auto",
+              "oneOf": [
+                {
+                  "const": "auto",
+                  "title": "automatique (le plus fin)"
+                },
+                {
+                  "const": "1"
+                },
+                {
+                  "const": "1.25"
+                },
+                {
+                  "const": "1.5"
+                },
+                {
+                  "const": "2"
+                },
+                {
+                  "const": "3"
+                },
+                {
+                  "const": "4"
+                },
+                {
+                  "const": "5"
+                },
+                {
+                  "const": "6"
+                },
+                {
+                  "const": "7"
+                },
+                {
+                  "const": "8"
+                },
+                {
+                  "const": "9"
+                },
+                {
+                  "const": "10"
+                },
+                {
+                  "const": "12"
+                },
+                {
+                  "const": "14"
+                },
+                {
+                  "const": "16"
+                },
+                {
+                  "const": "18"
+                },
+                {
+                  "const": "20"
+                },
+                {
+                  "const": "22"
+                },
+                {
+                  "const": "24"
+                },
+                {
+                  "const": "28"
+                },
+                {
+                  "const": "32"
+                },
+                {
+                  "const": "36"
+                },
+                {
+                  "const": "40"
+                },
+                {
+                  "const": "44"
+                }
+              ]
+            },
+            "jeu": {
+              "type": "string",
+              "title": "Classe de jeu",
+              "description": "Jeu d'impression en mm. Même classe sur la vis et l'écrou.",
+              "default": "0.150",
+              "enum": [
+                "0.000",
+                "0.025",
+                "0.050",
+                "0.075",
+                "0.100",
+                "0.125",
+                "0.150",
+                "0.175",
+                "0.200",
+                "0.225",
+                "0.250",
+                "0.275",
+                "0.300",
+                "0.325",
+                "0.350",
+                "0.375",
+                "0.400",
+                "0.425",
+                "0.450",
+                "0.475",
+                "0.500"
+              ]
+            },
+            "hand": {
+              "type": "string",
+              "title": "Sens",
+              "default": "right",
+              "oneOf": [
+                {
+                  "const": "right",
+                  "title": "à droite"
+                },
+                {
+                  "const": "left",
+                  "title": "à gauche"
+                }
+              ]
+            },
+            "cloison": {
+              "type": "boolean",
+              "title": "Cloison derrière le filet",
+              "description": "Sur une pièce creuse : ajoute la matière qui manque derrière le filet.",
+              "default": true
+            },
+            "cloison_epaisseur": {
+              "type": "number",
+              "title": "Paroi au fond du filet (mm)",
+              "description": "La matière qui reste derrière le filet, au point le plus fin. 1,6 mm = 4 passages d'une buse de 0,4.",
+              "default": 1.6,
+              "minimum": 0.4,
+              "maximum": 20
+            }
+          }
+        }
+      },
+      {
+        "name": "pot",
+        "effect": "edit",
+        "slots": [
+          {
+            "kind": "ribbon",
+            "name": "Model",
+            "label": "Pot fileté"
+          }
+        ],
+        "input_schema": {
+          "type": "object",
+          "title": "Pot fileté",
+          "description": "Choisis un tube creux, ouvert en haut. Son haut devient un col fileté, en retrait, pour qu'un couvercle du même diamètre que le tube vienne à fleur. Si la paroi restant au fond du filet est trop fine, le col est renforcé à l'intérieur, avec un dessous à 45° qui s'imprime sans support. Ensuite, lance Couvercle.",
+          "properties": {
+            "tube": {
+              "type": "array",
+              "title": "Tube",
+              "description": "Le corps du tube, ou sa face extérieure.",
+              "maxItems": 1,
+              "x-solidcraft-selection": {
+                "version": 1,
+                "accept": [
+                  "body",
+                  "face"
+                ]
+              }
+            },
+            "paroi": {
+              "type": "number",
+              "title": "Paroi au fond du filet (mm)",
+              "description": "La matière qui reste derrière le filet, au point le plus fin. 1,6 mm = 4 passages d'une buse de 0,4.",
+              "default": 1.6,
+              "minimum": 0.4,
+              "maximum": 20
+            },
+            "paroi_couvercle": {
+              "type": "number",
+              "title": "Paroi du couvercle (mm)",
+              "description": "La matière du couvercle derrière son filet. Elle fixe le diamètre du col.",
+              "default": 1.6,
+              "minimum": 0.4,
+              "maximum": 20
+            },
+            "col": {
+              "type": "number",
+              "title": "Hauteur du col (mm)",
+              "description": "0 : automatique, deux tours de filet et au moins 8 mm.",
+              "default": 0,
+              "minimum": 0,
+              "maximum": 200
+            },
+            "pas": {
+              "type": "string",
+              "title": "Pas (mm)",
+              "description": "Automatique : le plus fin de la table FDM pour ce diamètre.",
+              "default": "auto",
+              "oneOf": [
+                {
+                  "const": "auto",
+                  "title": "automatique (le plus fin)"
+                },
+                {
+                  "const": "1"
+                },
+                {
+                  "const": "1.25"
+                },
+                {
+                  "const": "1.5"
+                },
+                {
+                  "const": "2"
+                },
+                {
+                  "const": "3"
+                },
+                {
+                  "const": "4"
+                },
+                {
+                  "const": "5"
+                },
+                {
+                  "const": "6"
+                },
+                {
+                  "const": "7"
+                },
+                {
+                  "const": "8"
+                },
+                {
+                  "const": "9"
+                },
+                {
+                  "const": "10"
+                },
+                {
+                  "const": "12"
+                },
+                {
+                  "const": "14"
+                },
+                {
+                  "const": "16"
+                },
+                {
+                  "const": "18"
+                },
+                {
+                  "const": "20"
+                },
+                {
+                  "const": "22"
+                },
+                {
+                  "const": "24"
+                },
+                {
+                  "const": "28"
+                },
+                {
+                  "const": "32"
+                },
+                {
+                  "const": "36"
+                },
+                {
+                  "const": "40"
+                },
+                {
+                  "const": "44"
+                }
+              ]
+            },
+            "jeu": {
+              "type": "string",
+              "title": "Classe de jeu",
+              "description": "Jeu d'impression en mm, le même sur le col et le couvercle. 0,100 à 0,200 pour la plupart des imprimantes.",
+              "default": "0.150",
+              "enum": [
+                "0.000",
+                "0.025",
+                "0.050",
+                "0.075",
+                "0.100",
+                "0.125",
+                "0.150",
+                "0.175",
+                "0.200",
+                "0.225",
+                "0.250",
+                "0.275",
+                "0.300",
+                "0.325",
+                "0.350",
+                "0.375",
+                "0.400",
+                "0.425",
+                "0.450",
+                "0.475",
+                "0.500"
+              ]
+            },
+            "hand": {
+              "type": "string",
+              "title": "Sens",
+              "default": "right",
+              "oneOf": [
+                {
+                  "const": "right",
+                  "title": "à droite"
+                },
+                {
+                  "const": "left",
+                  "title": "à gauche"
+                }
+              ]
+            }
+          }
+        }
+      },
+      {
+        "name": "couvercle",
+        "effect": "edit",
+        "slots": [
+          {
+            "kind": "ribbon",
+            "name": "Model",
+            "label": "Couvercle"
+          }
+        ],
+        "input_schema": {
+          "type": "object",
+          "title": "Couvercle",
+          "description": "Pour un pot fait avec Pot fileté : le couvercle a le diamètre du tube, son filet femelle est celui du col, et il est posé vissé sur le pot. Coche « À plat » pour l'avoir retourné à côté, prêt à imprimer. Un filetage mâle fait avant Pot fileté reçoit l'ancien couvercle, par-dessus.",
+          "properties": {
+            "corps": {
+              "type": "array",
+              "title": "Pot",
+              "description": "Vide s'il n'y a qu'un pot fileté.",
+              "maxItems": 1,
+              "x-solidcraft-selection": {
+                "version": 1,
+                "accept": [
+                  "body"
+                ]
+              }
+            },
+            "dessus": {
+              "type": "number",
+              "title": "Épaisseur du dessus (mm)",
+              "default": 2,
+              "minimum": 0.6,
+              "maximum": 20
+            },
+            "impression": {
+              "type": "boolean",
+              "title": "À plat, prêt à imprimer",
+              "description": "Retourné à côté du pot. Supprime l'étape « à plat » dans la timeline pour le revoir vissé.",
+              "default": false
+            },
+            "hand": {
+              "type": "string",
+              "title": "Sens",
+              "default": "right",
+              "oneOf": [
+                {
+                  "const": "right",
+                  "title": "à droite"
+                },
+                {
+                  "const": "left",
+                  "title": "à gauche"
+                }
+              ],
+              "description": "Seulement pour un filetage fait avant Pot fileté : un pot garde son propre sens."
+            }
+          }
+        }
+      }
+    ],
+    "limits": {
+      "fuel": 2000000000,
+      "memory_mib": 64,
+      "deadline_ms": 30000
+    }
+  }
+}
