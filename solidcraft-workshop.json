@@ -1,34 +1,42 @@
 {
-    "schema":  1,
-    "id":  "filetage-fdm-modifie",
-    "name":  "Filetage FDM modifié",
-    "kind":  "plugin",
-    "version":  "1.8.4",
-    "licence":  "MIT",
-    "min_app_version":  "0.72.0",
-    "summary":  "Filetages FDM avec une cloison derrière le filet, et Couvercle fileté : le couvercle au filet complémentaire exact.",
-    "description":  "README.md",
-    "category":  "generators",
-    "tags":  [
-                 "filetage",
-                 "fdm",
-                 "couvercle"
-             ],
-    "permissions":  [
-                        "commands:appearance",
-                        "commands:browser",
-                        "commands:document",
-                        "commands:inspect",
-                        "commands:model",
-                        "commands:plugin",
-                        "commands:sketch",
-                        "commands:solid",
-                        "commands:timeline"
-                    ],
-    "files":  [
-                  {
-                      "path":  "filetage-fdm-modifie-1.8.4.zip",
-                      "role":  "package"
-                  }
-              ]
+  "schema": 1,
+  "id": "filetage-fdm-modifie",
+  "name": "Filetage FDM modifié",
+  "kind": "plugin",
+  "version": "1.8.4",
+  "licence": "MIT",
+  "min_app_version": "0.72.0",
+  "summary": "Filetages FDM avec une cloison derrière le filet, et Couvercle fileté : le couvercle au filet complémentaire exact.",
+  "description": "README.md",
+  "category": "generators",
+  "tags": [
+    "filetage",
+    "fdm",
+    "couvercle"
+  ],
+  "permissions": [
+    "commands:appearance",
+    "commands:browser",
+    "commands:document",
+    "commands:inspect",
+    "commands:model",
+    "commands:plugin",
+    "commands:sketch",
+    "commands:solid",
+    "commands:timeline"
+  ],
+  "files": [
+    {
+      "path": "filetage-fdm-modifie-1.8.4.zip",
+      "role": "package"
+    },
+    {
+      "path": "couverture.png",
+      "role": "image"
+    },
+    {
+      "path": "vue-pot.png",
+      "role": "image"
+    }
+  ]
 }

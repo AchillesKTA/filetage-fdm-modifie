@@ -1,8 +1,12 @@
 # Filetage FDM modifié
 
-Plugiciel SolidCraft.
+![Filetage FDM modifié](couverture.png)
 
 Filetages FDM avec une cloison derrière le filet, et Couvercle fileté : le couvercle au filet complémentaire exact.
+
+L'image montre un pot simple taraudé, avec son couvercle posé à côté. La seconde vue montre le pot seul.
+
+![Pot taraudé](vue-pot.png)
 
 Ce plugiciel utilise Filetages FDM (fdm90-threads). Installe aussi ce plugiciel avant de t'en servir.
 
